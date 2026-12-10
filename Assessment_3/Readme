@@ -1,0 +1,11 @@
+1. To prevent duplicate transaction
+ idempotency keyswill be used.The client generates a unique key for new transaction and sends it through the request header. The backend stores this key along with the authenticated user's ID in PostgreSQL. if again the request came then key will be checked so it will not let it create the dulpicate transaction. I would also use db transaction to save the idempotency record to protect user data, always derive the user ID from the verified JWT and scope every lookup by user ID.
+
+
+ 2. Explain how to handle a missing product and avoid exposing internal database credentials to the browser.
+
+ fetch product details and movement history on the server using a ServerComponent. If the product does not exist thn i would use notFound() to return a 404. To protect db credentials, i would store them in environment variables, avoid exposing them through clients code, and perform db queries only on the server.
+
+3. Explain how the UI should refresh after a successful adjustment.
+
+refresh the product details and movement history by calling the API again and updating the React state using useState
